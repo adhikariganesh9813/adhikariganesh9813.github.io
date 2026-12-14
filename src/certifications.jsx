@@ -187,7 +187,7 @@ export function Certifications() {
               <p className="meta-label lowercase text-teal/80">// featured certificate</p>
               <span
                 className="meta-pill self-start lowercase"
-                style={{ background: "rgba(8,145,178,0.08)", color: "#0891b2", border: "1px solid rgba(8,145,178,0.25)" }}
+                style={{ background: "rgba(34,211,238,0.08)", color: "#67e8f9", border: "1px solid rgba(34,211,238,0.3)" }}
               >
                 IBM professional certificate
               </span>
@@ -234,7 +234,7 @@ export function Certifications() {
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
               <h2 className="section-title">Certificate Gallery</h2>
               <p className="mono rounded-xl px-4 py-2 text-base font-semibold lowercase text-ink shadow-soft sm:text-lg"
-                style={{ border: "1px solid rgba(8,145,178,0.22)", background: "rgba(255,255,255,0.82)" }}
+                style={{ border: "1px solid rgba(34,211,238,0.3)", background: "rgba(15,23,42,0.8)" }}
               >
                 {displayCertificateIndex + 1}/{galleryCertificates.length} Certificates
               </p>
@@ -267,13 +267,13 @@ export function Certifications() {
                         <div className="flex items-start justify-between gap-3">
                           <span
                             className="meta-pill lowercase"
-                            style={{ background: "rgba(8,145,178,0.08)", color: "#0891b2", border: "1px solid rgba(8,145,178,0.25)" }}
+                            style={{ background: "rgba(34,211,238,0.08)", color: "#67e8f9", border: "1px solid rgba(34,211,238,0.3)" }}
                           >
                             certificate
                           </span>
                           <span
                             className="meta-pill shrink-0 lowercase"
-                            style={{ background: "rgba(148,163,184,0.1)", color: "#66758a", border: "1px solid rgba(148,163,184,0.22)" }}
+                            style={{ background: "rgba(148,163,184,0.1)", color: "#9aabc2", border: "1px solid rgba(148,163,184,0.22)" }}
                           >
                             pdf
                           </span>

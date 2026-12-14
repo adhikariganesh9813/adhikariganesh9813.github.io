@@ -17,9 +17,9 @@ const apps = [
 export function MyApps() {
   return (
     <StandalonePage
-      activeLabel="MyApps"
+      activeLabel="Apps"
       eyebrow="Dashboard"
-      title="MyApps"
+      title="Apps"
       description="A simple home for apps I build and publish. This dashboard will grow into a curated list of tools, experiments, and products with quick links, status notes, and launch details."
     >
       <section className="grid gap-6 md:grid-cols-2" aria-label="Apps">

@@ -4,8 +4,8 @@
   "description": "Data engineer and software developer specializing in ETL pipelines, machine learning, and full-stack development",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#14b8a6",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
   "orientation": "portrait-primary",
   "icons": [
     {
