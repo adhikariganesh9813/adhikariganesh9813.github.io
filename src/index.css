@@ -254,7 +254,7 @@
   /* Featured project banner art */
   .project-art {
     position: relative;
-    height: 150px;
+    height: 180px;
     overflow: hidden;
     border-radius: 14px;
     border: 1px solid var(--border);

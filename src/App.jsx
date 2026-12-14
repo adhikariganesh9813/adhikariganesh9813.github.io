@@ -7,6 +7,9 @@ import fujiPhoto from "./assets/slide2.jpg";
 import groupPhoto from "./assets/slide3.JPG";
 import afnocvShot from "./assets/projects/afnocv.jpg";
 import turtlebotShot from "./assets/projects/turtlebot.jpg";
+import geotechbrainShot from "./assets/projects/geotechbrain.jpg";
+import coopChart from "./assets/projects/coop-perception.jpg";
+import ppoCurve from "./assets/projects/policy-gradient.jpg";
 import { ArrowIcon, BackToTop, GitHubIcon, LinkedInIcon, MailIcon, Reveal, SiteFooter, SiteHeader } from "./shared.jsx";
 import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, navItems, prefersReducedMotion, useSpotlight } from "./site.js";
 
@@ -99,7 +102,8 @@ const featuredProjects = [
     tags: ["Node.js", "Express", "MySQL", "Stripe"],
     href: "https://github.com/adhikariganesh9813/geotechbrain-elearning-platform",
     live: "https://www.geotechbrain.com",
-    glyph: "GTB",
+    image: geotechbrainShot,
+    imageAlt: "GeoTechBrain full-length timed practice exam on a laptop",
   },
   {
     title: "AFNOCV · AI Resume Builder",
@@ -116,7 +120,8 @@ const featuredProjects = [
     description: "Made V2VNet 1.64× faster without retraining and tested whether LiDAR cooperative perception fits a 100 ms budget on an NVIDIA Jetson.",
     tags: ["PyTorch", "CUDA", "Jetson AGX Xavier"],
     href: "https://github.com/adhikariganesh9813/cooperative-perception-edge-profiling",
-    glyph: "V2X",
+    image: coopChart,
+    imageAlt: "Chart: V2VNet latency cut from 98.4 ms to 60.0 ms, under the 100 ms deadline",
   },
   {
     title: "TurtleBot 4 Autonomous Navigation",
@@ -132,7 +137,9 @@ const featuredProjects = [
     description: "VPG, GAE and PPO with clipped surrogate implemented in PyTorch for inverted-pendulum control, comparing stability and sample efficiency.",
     tags: ["PyTorch", "PPO", "GAE"],
     href: "https://github.com/adhikariganesh9813/policy-gradient-rl-inverted-pendulum",
-    glyph: "π(a|s)",
+    image: ppoCurve,
+    imageAlt: "PPO learning curve: episodic return rising over 500 training epochs",
+    fit: "contain",
   },
   {
     title: "Focus Mode Desktop App",
@@ -628,8 +635,8 @@ function FeaturedCard({ p, i }) {
       <article className="project-card spotlight group">
         <div className="project-art" aria-hidden={!p.image}>
           {p.image ? (
-            <img src={p.image} alt={`${p.title} screenshot`} loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
+            <img src={p.image} alt={p.imageAlt ?? `${p.title} screenshot`} loading="lazy"
+              className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.04] ${p.fit === "contain" ? "bg-white object-contain p-2" : "object-cover object-top"}`} />
           ) : (
             <>
               <span className="orb" style={{ background: "#8ab4f8", left: "-30px", top: "-60px" }} />
