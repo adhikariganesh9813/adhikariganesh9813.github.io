@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 export const GITHUB_PROFILE = "https://github.com/adhikariganesh9813";
-export const LINKEDIN_PROFILE = "https://www.linkedin.com/in/ganesh-adhikari-148918101";
+export const LINKEDIN_PROFILE = "https://www.linkedin.com/in/adganesh";
 export const EMAIL = "adhikariganesh9813@gmail.com";
 
 export const prefersReducedMotion = () =>
@@ -12,7 +12,6 @@ export const navItems = [
   { label: "Experience", href: "/#experience", id: "experience" },
   { label: "Research", href: "/#research", id: "research" },
   { label: "Projects", href: "/#projects", id: "projects" },
-  { label: "Apps", href: "/myapps.html" },
   { label: "Certifications", href: "/certifications.html" },
   { label: "Contact", href: "/#contact", id: "contact" },
 ];

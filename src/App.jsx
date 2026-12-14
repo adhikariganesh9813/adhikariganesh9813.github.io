@@ -5,30 +5,32 @@ import japanPhoto from "./assets/cover-optimized.jpg";
 import sfPhoto from "./assets/slide1.jpg";
 import fujiPhoto from "./assets/slide2.jpg";
 import groupPhoto from "./assets/slide3.JPG";
+import afnocvShot from "./assets/projects/afnocv.jpg";
+import turtlebotShot from "./assets/projects/turtlebot.jpg";
 import { ArrowIcon, BackToTop, GitHubIcon, LinkedInIcon, MailIcon, Reveal, SiteFooter, SiteHeader } from "./shared.jsx";
 import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, navItems, prefersReducedMotion, useSpotlight } from "./site.js";
 
 /* ───────────────────────── Content ───────────────────────── */
 
-const roles = ["Data Engineer", "Software Engineer", "ML Systems Researcher"];
+const roles = ["Software Engineer", "Backend & Data Engineer", "AI/ML Engineer"];
 
 const stats = [
-  { value: 2, suffix: "+ yrs", label: "industry software engineering" },
+  { value: 2, suffix: " yrs", label: "production ERP & data systems" },
   { value: 17, suffix: "", label: "professional certifications" },
   { value: 20, suffix: "+", label: "open-source projects" },
-  { value: 1, suffix: "", label: "paper under review" },
+  { value: 4, suffix: "", label: "languages spoken" },
 ];
 
 const stack = [
-  "Python", "SQL", "PyTorch", "CUDA", "Apache Spark", "Airflow", "Hadoop", "MS SQL Server",
-  "JavaScript", "React", "REST APIs", ".NET", "Tableau", "IBM Cloud", "ONNX Runtime", "Git",
+  "Python", "C#", ".NET", "SQL Server", "Node.js", "Express", "MySQL", "PostgreSQL",
+  "PyTorch", "CUDA", "Spark", "pandas", "Docker", "Linux", "ROS 2", "GitHub Actions", "Tableau", "Git",
 ];
 
 const skillGroups = [
-  { title: "Data Engineering", color: "#22d3ee", items: ["ETL / ELT pipelines", "Data warehousing", "Spark · Hadoop", "Airflow", "Relational & NoSQL"] },
-  { title: "ML & AI Systems", color: "#a78bfa", items: ["PyTorch", "Computer vision (YOLO)", "Edge / embedded GPUs", "Profiling & optimization", "Reinforcement learning"] },
-  { title: "Software Engineering", color: "#60a5fa", items: ["Python · JavaScript", "React · Vite", "REST APIs · Postman", ".NET", "SDLC & app development"] },
-  { title: "Analytics & BI", color: "#34d399", items: ["SQL & MS SQL Server", "Tableau dashboards", "KPI reporting", "Pandas · Seaborn", "Excel analysis"] },
+  { title: "Backend", items: ["C# · .NET", "Node.js · Express", "REST APIs", "VB.NET", "Stripe integration"] },
+  { title: "Data", items: ["SQL Server · MySQL · PostgreSQL", "ETL pipelines", "Spark · pandas", "Data warehousing", "Tableau"] },
+  { title: "AI / ML", items: ["PyTorch", "LLM APIs (JSON mode)", "NLP (BERT)", "Reinforcement learning", "CUDA · Jetson profiling"] },
+  { title: "Tools", items: ["Git · GitHub Actions", "Docker", "Linux", "ROS 2 · Gazebo", "Postman"] },
 ];
 
 const experience = [
@@ -37,21 +39,21 @@ const experience = [
     title: "M.S. Computer Science",
     org: "Texas Tech University · Lubbock, TX",
     points: [
-      "Research on the systems cost of cooperative perception for connected vehicles (paper under review at IEEE MOST 2027).",
-      "Coursework and projects in machine learning, business intelligence and data-driven decision support.",
+      "Graduate research on running cooperative perception for connected vehicles on edge hardware (paper under review at IEEE MOST 2027).",
+      "Applied AI/ML work in NLP with BERT, reinforcement learning in PyTorch, and robot navigation with ROS 2.",
     ],
-    tags: ["Research", "ML Systems", "Data Science"],
+    tags: ["Research", "PyTorch", "ROS 2"],
   },
   {
     period: "2 years",
     title: "Software Engineer",
-    org: "TECDIA Co., Ltd. · Japan",
+    org: "TECDIA Co., Ltd. · Tokyo, Japan",
     points: [
-      "Built data and ERP systems for a semiconductor component manufacturer.",
-      "Automated ETL workflows and tuned MS SQL Server performance.",
+      "Built production ERP and integration systems in C#, .NET and SQL Server for a precision electronics manufacturer.",
+      "Automated ETL workflows and tuned SQL Server performance.",
       "Integrated REST APIs across internal systems and designed analytics-ready reporting layers for KPI insights.",
     ],
-    tags: ["ERP", "ETL", "MS SQL Server", "REST APIs"],
+    tags: ["C#", ".NET", "SQL Server", "ETL", "REST APIs"],
   },
 ];
 
@@ -79,76 +81,87 @@ const paper = {
   ],
   // Jetson AGX Xavier, MAXN, five agent slots, warm mean (ms)
   latency: [
-    { name: "Baseline FP16", ms: 80.8, color: "#34d399" },
-    { name: "when2com 1-pass FP16", ms: 111.3, color: "#60a5fa" },
-    { name: "Baseline FP32", ms: 131.7, color: "#64748b" },
-    { name: "V2VNet combined", ms: 134.8, color: "#22d3ee" },
-    { name: "V2VNet FP32", ms: 233.6, color: "#a78bfa" },
-    { name: "when2com FP32", ms: 248.0, color: "#f472b6" },
+    { name: "Baseline FP16", ms: 80.8, color: "#7fcf9f" },
+    { name: "when2com 1-pass FP16", ms: 111.3, color: "#4b4f57" },
+    { name: "Baseline FP32", ms: 131.7, color: "#4b4f57" },
+    { name: "V2VNet combined", ms: 134.8, color: "#8ab4f8" },
+    { name: "V2VNet FP32", ms: 233.6, color: "#4b4f57" },
+    { name: "when2com FP32", ms: 248.0, color: "#4b4f57" },
   ],
   tools: ["PyTorch", "CUDA", "Jetson AGX Xavier", "Tesla T4", "V2X-Sim 2.0", "tegrastats"],
 };
 
 const featuredProjects = [
   {
-    title: "Ping Pong Counter",
-    kicker: "live app · computer vision",
-    description: "Point a phone at a table-tennis table and it keeps score. A custom-trained YOLO11n model tracks the ball live in the browser, then calls bounces, points, serve rotation and games by the official rules.",
-    tags: ["YOLO11n", "ONNX Runtime Web", "WebGPU"],
-    href: "/pingpong/",
-    cta: "Launch app",
-    glyph: "◉",
-    colors: ["#22d3ee", "#34d399"],
+    title: "GeoTechBrain",
+    kicker: "live product · built solo",
+    description: "Exam-prep platform for engineers studying for the PE Civil – Geotechnical licence: timed full-length practice exams, topic quizzes and video lectures, with paid access through Stripe.",
+    tags: ["Node.js", "Express", "MySQL", "Stripe"],
+    href: "https://github.com/adhikariganesh9813/geotechbrain-elearning-platform",
+    live: "https://www.geotechbrain.com",
+    glyph: "GTB",
   },
   {
-    title: "GeoTechBrain eLearning Platform",
-    kicker: "full-stack · sole developer",
-    description: "E-learning platform for Geotechnical Engineering PE licence exam prep, built and maintained end to end: coursework, quizzes and structured exam content.",
-    tags: ["Full-stack", "Web", "Education"],
-    href: "https://github.com/adhikariganesh9813/eLearning-Web-Platform-geoTechBrain-",
-    cta: "View code",
-    glyph: "⌘",
-    colors: ["#60a5fa", "#a78bfa"],
+    title: "AFNOCV · AI Resume Builder",
+    kicker: "LLM app",
+    description: "Tailors a saved profile into an ATS-friendly resume and cover letter for any job description, with guardrails that stop the model inventing facts, and PDF/DOCX export.",
+    tags: ["Node.js", "MySQL", "DeepSeek", "JSON mode"],
+    href: "https://github.com/adhikariganesh9813/afnocv-ai-resume-builder",
+    live: "https://mediumblue-caterpillar-247731.hostingersite.com/",
+    image: afnocvShot,
   },
   {
-    title: "Pendulum Balancing with RL",
-    kicker: "machine learning",
-    description: "Reinforcement-learning agent that learns to balance an inverted pendulum, exploring policy-gradient methods and reward shaping.",
-    tags: ["Python", "RL", "Policy gradients"],
-    href: "https://github.com/adhikariganesh9813/Pendulum-Balancing-Reinforcement-Learning",
-    cta: "View code",
-    glyph: "∿",
-    colors: ["#a78bfa", "#f472b6"],
+    title: "Cooperative Perception on Edge Hardware",
+    kicker: "graduate research",
+    description: "Made V2VNet 1.64× faster without retraining and tested whether LiDAR cooperative perception fits a 100 ms budget on an NVIDIA Jetson.",
+    tags: ["PyTorch", "CUDA", "Jetson AGX Xavier"],
+    href: "https://github.com/adhikariganesh9813/cooperative-perception-edge-profiling",
+    glyph: "V2X",
   },
   {
-    title: "Focus Mode Productivity App",
-    kicker: "desktop app · macOS & Windows",
-    description: "Deep-work timer with focus countdown, water-break and voice reminders, a progress ring and weekly, monthly and yearly focus charts.",
-    tags: ["JavaScript", "Desktop", "Charts"],
-    href: "https://github.com/adhikariganesh9813/FocusMode-Productivity-App-for-PC-",
-    cta: "View code",
-    glyph: "◷",
-    colors: ["#34d399", "#22d3ee"],
+    title: "TurtleBot 4 Autonomous Navigation",
+    kicker: "robotics",
+    description: "SLAM mapping, AMCL localization and Nav2 path planning in a simulated warehouse: every goal reached with no collisions, 0.07–0.35 m final error.",
+    tags: ["ROS 2", "Gazebo", "Nav2", "Docker"],
+    href: "https://github.com/adhikariganesh9813/turtlebot4-autonomous-navigation",
+    image: turtlebotShot,
+  },
+  {
+    title: "Policy-Gradient RL",
+    kicker: "team course project",
+    description: "VPG, GAE and PPO with clipped surrogate implemented in PyTorch for inverted-pendulum control, comparing stability and sample efficiency.",
+    tags: ["PyTorch", "PPO", "GAE"],
+    href: "https://github.com/adhikariganesh9813/policy-gradient-rl-inverted-pendulum",
+    glyph: "π(a|s)",
+  },
+  {
+    title: "Focus Mode Desktop App",
+    kicker: "desktop · macOS & Windows",
+    description: "Cross-platform deep-work timer with water-break and voice reminders, session analytics and weekly, monthly and yearly focus charts, shipped with CI and tests.",
+    tags: ["Electron", "JavaScript", "CI"],
+    href: "https://github.com/adhikariganesh9813/focus-mode-desktop-app",
+    glyph: "25:00",
   },
 ];
 
 const moreProjects = [
-  { title: "ETL Pipeline · Advanced", description: "Python ETL pipeline for structured data-engineering workflows and transformations.", link: "https://github.com/adhikariganesh9813/ETL-PJ-3", tags: ["Python", "ETL"], category: "Data" },
+  { title: "Largest Banks ETL Pipeline", description: "Scrapes the world's largest banks by market cap, converts currencies and loads to CSV and SQLite, with logging and SQL queries.", link: "https://github.com/adhikariganesh9813/largest-banks-etl-pipeline", tags: ["Python", "ETL", "SQLite"], category: "Data" },
   { title: "ETL Pipeline · Multi-source", description: "Extraction, transformation and loading of structured data sources with Python.", link: "https://github.com/adhikariganesh9813/ETL-PJ-2", tags: ["Python", "ETL"], category: "Data" },
   { title: "ETL Pipeline · CSV / JSON / XML", description: "Extracts, transforms and loads CSV, JSON and XML data.", link: "https://github.com/adhikariganesh9813/ETL-PJ-1", tags: ["Python", "ETL"], category: "Data" },
-  { title: "Web Scraping → SQLite", description: "Scrapes top-film data, exports to CSV and loads it into a SQLite database.", link: "https://github.com/adhikariganesh9813/Web-Scraping-1", tags: ["Python", "Scraping", "SQLite"], category: "Data" },
-  { title: "Text Analysis in Python", description: "NLP and text analysis for extracting insights from textual data.", link: "https://github.com/adhikariganesh9813/Text-Analysis-in-Python", tags: ["Python", "NLP"], category: "ML" },
-  { title: "Data Cleaning with Pandas", description: "Cleaning workflows that prepare structured datasets for analysis pipelines.", link: "https://github.com/adhikariganesh9813/Data-Cleaning-For-Data-Analysis-Python-Pandas", tags: ["Python", "Pandas"], category: "Data" },
-  { title: "Categorical Encoding", description: "pandas get_dummies and scikit-learn LabelEncoder, dummy creation and dataset merging.", link: "https://github.com/adhikariganesh9813/data-project-4-python", tags: ["scikit-learn", "Jupyter"], category: "ML" },
-  { title: "Missing-Data Imputation", description: "Statistical and KNN-based imputation, encoding and visualization.", link: "https://github.com/adhikariganesh9813/data-project-3-python", tags: ["Pandas", "KNN"], category: "ML" },
+  { title: "Web Scraping → SQLite", description: "Scrapes top-film data, exports to CSV and loads it into a SQLite database.", link: "https://github.com/adhikariganesh9813/Web-Scraping-1", tags: ["Python", "Scraping"], category: "Data" },
+  { title: "Data Cleaning & Preprocessing", description: "Cleaning and preprocessing workflows with pandas, NumPy and scikit-learn.", link: "https://github.com/adhikariganesh9813/data-cleaning-and-preprocessing-python", tags: ["pandas", "scikit-learn"], category: "Data" },
+  { title: "Missing-Data Imputation", description: "Statistical and KNN-based imputation, encoding and visualization.", link: "https://github.com/adhikariganesh9813/data-project-3-python", tags: ["pandas", "KNN"], category: "Data" },
   { title: "Missing-Value Analysis", description: "Detect, visualize and handle missing values with heatmaps and imputation strategies.", link: "https://github.com/adhikariganesh9813/data-project-2-python", tags: ["Seaborn", "Jupyter"], category: "Data" },
-  { title: "Excel Survey Analysis", description: "Cleaning, pivot tables and charts to uncover music-listening behaviour.", link: "https://github.com/adhikariganesh9813/data-project-1-excel", tags: ["Excel", "Analysis"], category: "Data" },
+  { title: "Excel Survey Analysis", description: "Cleaning, pivot tables and charts to uncover music-listening behaviour.", link: "https://github.com/adhikariganesh9813/data-project-1-excel", tags: ["Excel"], category: "Data" },
   { title: "Tableau Profit Story", description: "U.S. profit performance with regional and state KPI attainment and quarterly profit-ratio trends.", link: "https://github.com/adhikariganesh9813/Tableau-Data-Visualization-Project", tags: ["Tableau", "BI"], category: "Data" },
   { title: "Database Design Proposal", description: "Relational database design for a travel company moving off spreadsheets.", link: "https://github.com/adhikariganesh9813/Proposal-for-Data-Integration-and-Database-Design---Full-Project-Report", tags: ["SQL", "Modeling"], category: "Data" },
-  { title: "Python To-Do List", description: "Cross-platform desktop to-do app built with Tkinter.", link: "https://github.com/adhikariganesh9813/pythonToDoList-macOS-windows-", tags: ["Python", "Tkinter"], category: "Apps" },
+  { title: "Machine Learning Drills", description: "Hands-on machine-learning exercises and notebooks.", link: "https://github.com/adhikariganesh9813/Machine-Learning-Drills", tags: ["Python", "ML"], category: "ML" },
+  { title: "Text Analysis in Python", description: "NLP and text analysis for extracting insights from textual data.", link: "https://github.com/adhikariganesh9813/Text-Analysis-in-Python", tags: ["Python", "NLP"], category: "ML" },
+  { title: "Categorical Encoding", description: "pandas get_dummies and scikit-learn LabelEncoder, dummy creation and dataset merging.", link: "https://github.com/adhikariganesh9813/data-project-4-python", tags: ["scikit-learn"], category: "ML" },
+  { title: "Task Manager (Python + SQLite)", description: "Cross-platform desktop task-management app.", link: "https://github.com/adhikariganesh9813/Cross-Platform-Task-Management-Application-Python-SQLite-", tags: ["Python", "SQLite"], category: "Apps" },
   { title: "Library Management System", description: "Object-oriented library system demonstrating OOP design principles.", link: "https://github.com/adhikariganesh9813/LibraryManagementSystem-OOP", tags: ["Python", "OOP"], category: "Apps" },
   { title: "Shopping Website", description: "E-commerce site for a local shop in HTML, CSS and vanilla JavaScript.", link: "https://github.com/adhikariganesh9813/Shopping-Website---HTML-CSS-JS", tags: ["HTML", "CSS", "JS"], category: "Apps" },
-  { title: "Find & Replace Utility", description: "Script for finding and replacing text patterns across files.", link: "https://github.com/adhikariganesh9813/Replace-text-in-a-file", tags: ["Python", "CLI"], category: "Apps" },
+  { title: "File Text Replacement Tool", description: "Replaces words in an uploaded file with user-supplied words.", link: "https://github.com/adhikariganesh9813/File-Text-Replacement-Automation-Tool-Python-", tags: ["Python", "Automation"], category: "Apps" },
 ];
 const CATEGORIES = ["All", "Data", "ML", "Apps"];
 
@@ -183,7 +196,7 @@ function NetworkCanvas() {
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
         vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.6 + 0.6, hue: Math.random() < 0.7 ? "34,211,238" : "167,139,250",
+        r: Math.random() * 1.6 + 0.6, hue: Math.random() < 0.25 ? "138,180,248" : "200,202,208",
       }));
     };
 
@@ -201,17 +214,17 @@ function NetworkCanvas() {
           const b = nodes[j];
           const dx = a.x - b.x, dy = a.y - b.y, d = Math.hypot(dx, dy);
           if (d < link) {
-            ctx.strokeStyle = `rgba(96,165,250,${(1 - d / link) * 0.22})`;
+            ctx.strokeStyle = `rgba(255,255,255,${(1 - d / link) * 0.09})`;
             ctx.lineWidth = 1;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
         }
         const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
         if (md < 180) {
-          ctx.strokeStyle = `rgba(34,211,238,${(1 - md / 180) * 0.5})`;
+          ctx.strokeStyle = `rgba(138,180,248,${(1 - md / 180) * 0.35})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
-        ctx.fillStyle = `rgba(${a.hue},0.85)`;
+        ctx.fillStyle = `rgba(${a.hue},0.6)`;
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill();
       }
       if (running && !reduce) raf = requestAnimationFrame(draw);
@@ -307,10 +320,10 @@ function TiltPortrait() {
     <div ref={ref} className="portrait mx-auto w-full max-w-[340px]" onPointerMove={onMove} onPointerLeave={reset}>
       <div className="portrait-inner aspect-[4/5]">
         <img src={profilePhoto} alt="Portrait of Ganesh Adhikari" className="h-full w-full object-cover object-[50%_15%]" />
-        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#05070d]/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b0c0e]/80 to-transparent" />
         <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-          <span className="meta-pill" style={{ background: "rgba(2,6,23,0.7)", border: "1px solid rgba(52,211,153,0.35)", color: "#6ee7b7" }}>
-            <span className="status-dot" /> open to full-time roles
+          <span className="meta-pill" style={{ background: "rgba(11,12,14,0.75)", border: "1px solid rgba(255,255,255,0.14)", color: "#ececef" }}>
+            <span className="status-dot" /> available Jan 2027
           </span>
         </div>
       </div>
@@ -374,7 +387,7 @@ function Hero() {
   return (
     <section className="relative overflow-hidden" aria-label="Introduction">
       <NetworkCanvas />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#05070d] to-transparent" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0b0c0e] to-transparent" />
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 pb-24 pt-12 md:grid-cols-[1.15fr_0.85fr] md:pb-32 md:pt-20">
         <div>
           <Reveal>
@@ -394,9 +407,9 @@ function Hero() {
           </Reveal>
           <Reveal delay={300}>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-slate sm:text-lg">
-              I build data pipelines, ML systems and software that hold up in production.
-              Two years shipping ERP and data systems for a semiconductor manufacturer in Japan;
-              now an M.S. CS student at Texas Tech, researching how AI perception performs on real vehicle hardware.
+              I build backend, data and AI systems that hold up in production. Two years shipping ERP and integration
+              systems in C#, .NET and SQL Server at TECDIA in Tokyo; now finishing an M.S. in Computer Science at Texas Tech,
+              where I research AI perception on edge hardware.
             </p>
           </Reveal>
           <Reveal delay={400} className="mt-8 flex flex-wrap gap-3">
@@ -410,8 +423,8 @@ function Hero() {
             </a>
           </Reveal>
           <Reveal delay={500} className="mt-10 flex flex-wrap gap-x-6 gap-y-2 mono text-xs text-slate">
-            <span>📍 Lubbock, TX · Sacramento, CA</span>
-            <span>🎓 M.S. CS, Texas Tech (Dec 2026)</span>
+            <span>Lubbock, TX · open to relocation</span>
+            <span>Available January 2027</span>
           </Reveal>
         </div>
         <Reveal delay={250} className="animate-float-y">
@@ -427,7 +440,7 @@ function Stats() {
     <section className="mx-auto max-w-6xl px-6" aria-label="At a glance">
       <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-4">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 90} className="spotlight bg-[#070b16] p-6 md:p-8">
+          <Reveal key={s.label} delay={i * 90} className="spotlight bg-[#121418] p-6 md:p-8">
             <p className="font-display text-4xl font-bold text-ink md:text-5xl">
               <CountUp value={s.value} suffix={s.suffix} />
             </p>
@@ -451,30 +464,32 @@ function Stats() {
 function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-6" aria-label="About">
-      <SectionHead label="01 · about" title={<>Engineering, data <span className="gradient-text">and curiosity</span></>} />
+      <SectionHead label="About" title="Engineering, data and curiosity" />
       <div className="grid gap-8 lg:grid-cols-[1fr_1fr]">
         <Reveal className="space-y-5 text-base leading-relaxed text-slate">
           <p>
-            I&apos;m a software engineer who likes the whole path from raw data to a decision. At <span className="text-ink">TECDIA</span> in Japan
-            I automated ETL workflows, tuned MS SQL Server, integrated REST APIs and built reporting layers that turned plant data into KPI insights.
+            I&apos;m a software engineer who likes the whole path from raw data to a decision. At <span className="text-ink">TECDIA</span> in Tokyo
+            I spent two years building production ERP and integration systems in C#, .NET and SQL Server: automating ETL workflows, tuning queries,
+            integrating REST APIs and building reporting layers that turned plant data into KPI insights.
           </p>
           <p>
-            At Texas Tech I&apos;ve moved closer to the hardware: profiling how cooperative-perception models for connected cars spend time,
-            energy and accuracy on an embedded GPU. On the side I ship apps, like a phone camera that referees table tennis.
+            At Texas Tech I&apos;m applying AI/ML: NLP research with BERT, reinforcement learning in PyTorch, and profiling cooperative perception
+            for autonomous vehicles on edge hardware. I also build and ship full-stack products on my own, like GeoTechBrain and AFNOCV.
           </p>
           <p>
-            I&apos;ve worked across cultures and languages, and I&apos;m looking for a full-time role in data, software or ML engineering. Flexible on location.
+            I speak English, Japanese (JLPT N2), Hindi and Nepali. I&apos;m looking for a software, backend, data or AI/ML role from January 2027, and I&apos;m open to relocation.
           </p>
           <div className="terminal mt-6">
             <div className="terminal-bar">
-              <span style={{ background: "#f87171" }} /><span style={{ background: "#fbbf24" }} /><span style={{ background: "#34d399" }} />
+              <span style={{ background: "#3a3d44" }} /><span style={{ background: "#3a3d44" }} /><span style={{ background: "#3a3d44" }} />
               <p className="ml-2 text-xs text-slate">ganesh.json</p>
             </div>
             <pre className="overflow-x-auto p-5 text-[13px] text-slate"><code>{`{
-  `}<span className="text-teal">&quot;focus&quot;</span>{`: [`}<span className="text-mint">&quot;data engineering&quot;</span>{`, `}<span className="text-mint">&quot;ML systems&quot;</span>{`, `}<span className="text-mint">&quot;software&quot;</span>{`],
-  `}<span className="text-teal">&quot;experience&quot;</span>{`: `}<span className="text-mint">&quot;2 yrs · TECDIA, Japan&quot;</span>{`,
+  `}<span className="text-teal">&quot;focus&quot;</span>{`: [`}<span className="text-mint">&quot;backend&quot;</span>{`, `}<span className="text-mint">&quot;data&quot;</span>{`, `}<span className="text-mint">&quot;AI/ML&quot;</span>{`],
+  `}<span className="text-teal">&quot;experience&quot;</span>{`: `}<span className="text-mint">&quot;2 yrs · TECDIA, Tokyo&quot;</span>{`,
   `}<span className="text-teal">&quot;education&quot;</span>{`: `}<span className="text-mint">&quot;M.S. CS · Texas Tech&quot;</span>{`,
-  `}<span className="text-teal">&quot;status&quot;</span>{`: `}<span className="text-coral">&quot;open to full-time roles&quot;</span>{`
+  `}<span className="text-teal">&quot;languages&quot;</span>{`: [`}<span className="text-mint">&quot;English&quot;</span>{`, `}<span className="text-mint">&quot;日本語 (JLPT N2)&quot;</span>{`, `}<span className="text-mint">&quot;हिन्दी&quot;</span>{`, `}<span className="text-mint">&quot;नेपाली&quot;</span>{`],
+  `}<span className="text-teal">&quot;available&quot;</span>{`: `}<span className="text-mint">&quot;January 2027 · open to relocation&quot;</span>{`
 }`}</code></pre>
           </div>
         </Reveal>
@@ -482,7 +497,7 @@ function About() {
           {skillGroups.map((g, i) => (
             <Reveal key={g.title} delay={i * 90} className="panel spotlight rounded-2xl p-5">
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full" style={{ background: g.color, boxShadow: `0 0 12px ${g.color}` }} />
+                <span className="h-1.5 w-1.5 rounded-full bg-teal" />
                 <h3 className="font-display text-base font-semibold text-ink">{g.title}</h3>
               </div>
               <ul className="mt-4 flex flex-wrap gap-1.5">
@@ -499,7 +514,7 @@ function About() {
 function Experience() {
   return (
     <section id="experience" className="mx-auto max-w-6xl px-6" aria-label="Experience">
-      <SectionHead label="02 · experience" title="Where I've built things" />
+      <SectionHead label="Experience" title="Where I've built things" />
       <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
         <ol className="timeline space-y-10 pl-10">
           {experience.map((job, i) => (
@@ -524,7 +539,7 @@ function Experience() {
             <img src={journalPhoto} alt="Tecdia Journal page announcing new hires, including Ganesh Adhikari" loading="lazy"
               className="h-[440px] w-full bg-white object-contain" />
             <figcaption className="mono p-4 text-xs text-slate">
-              <span className="text-teal">// featured</span> Tecdia Journal, new-hire announcement
+              Featured in the Tecdia Journal new-hire announcement
             </figcaption>
           </figure>
         </Reveal>
@@ -537,13 +552,13 @@ function Research() {
   const max = 260;
   return (
     <section id="research" className="mx-auto max-w-6xl px-6" aria-label="Research">
-      <SectionHead label="03 · research" title={<>Profiling <span className="gradient-text">cooperative perception</span> on the vehicle</>} />
+      <SectionHead label="Research" title="Profiling cooperative perception on the vehicle" />
       <Reveal className="glow-border spotlight rounded-[28px] p-6 md:p-10">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="meta-pill" style={{ background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.35)", color: "#fcd34d" }}>
+          <span className="meta-pill" style={{ background: "rgba(217,178,106,0.1)", border: "1px solid rgba(217,178,106,0.35)", color: "#e2c48c" }}>
             ● {paper.venue}
           </span>
-          <span className="meta-pill" style={{ background: "rgba(148,163,184,0.08)", border: "1px solid rgba(148,163,184,0.2)", color: "#9aabc2" }}>
+          <span className="meta-pill" style={{ background: "transparent", border: "1px solid rgba(255,255,255,0.14)", color: "#a0a3ab" }}>
             full paper shared after review
           </span>
         </div>
@@ -557,7 +572,7 @@ function Research() {
         <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-3">
           {paper.stats.map((s, i) => (
             <Reveal key={s.big} delay={i * 70} className="panel-inset rounded-2xl p-5">
-              <p className="font-display text-2xl font-bold text-teal md:text-3xl">{s.big}</p>
+              <p className="font-display text-2xl font-bold text-ink md:text-3xl">{s.big}</p>
               <p className="mt-1 text-sm leading-snug text-slate">{s.text}</p>
             </Reveal>
           ))}
@@ -574,7 +589,7 @@ function Research() {
                 <div key={row.name}>
                   <div className="mb-1 flex justify-between text-xs">
                     <span className="mono text-slate">{row.name}</span>
-                    <span className="mono" style={{ color: row.ms <= 100 ? "#34d399" : "#e8eef8" }}>{row.ms.toFixed(1)}</span>
+                    <span className="mono" style={{ color: row.ms <= 100 ? "#7fcf9f" : "#ececef" }}>{row.ms.toFixed(1)}</span>
                   </div>
                   <div className="bar-track">
                     <div className="bar-fill" style={{ width: `${(row.ms / max) * 100}%`, background: `linear-gradient(90deg, ${row.color}55, ${row.color})` }} />
@@ -583,7 +598,7 @@ function Research() {
                 </div>
               ))}
             </div>
-            <p className="mono mt-5 text-xs text-gold">┆ dashed line = 100 ms deadline (10 Hz LiDAR). Only the no-sharing baseline makes it.</p>
+            <p className="mt-5 text-xs text-slate">Dashed line: the 100 ms deadline of a 10 Hz LiDAR. Only the no-sharing baseline makes it.</p>
           </Reveal>
 
           <Reveal delay={120}>
@@ -608,30 +623,39 @@ function Research() {
 }
 
 function FeaturedCard({ p, i }) {
-  const external = p.href.startsWith("http");
   return (
     <Reveal delay={(i % 2) * 120} className="h-full">
-      <a href={p.href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}
-        className="project-card spotlight group">
-        <div className="project-art" aria-hidden="true">
-          <span className="orb" style={{ background: p.colors[0], left: "-30px", top: "-40px" }} />
-          <span className="orb" style={{ background: p.colors[1], right: "-40px", bottom: "-70px" }} />
-          <span className="absolute inset-0 grid place-items-center font-display text-6xl text-white/85 transition-transform duration-500 group-hover:scale-110">
-            {p.glyph}
-          </span>
-          <span className="mono absolute left-3 top-3 rounded-md bg-black/40 px-2 py-0.5 text-[11px] text-white/80">{p.kicker}</span>
+      <article className="project-card spotlight group">
+        <div className="project-art" aria-hidden={!p.image}>
+          {p.image ? (
+            <img src={p.image} alt={`${p.title} screenshot`} loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
+          ) : (
+            <>
+              <span className="orb" style={{ background: "#8ab4f8", left: "-30px", top: "-60px" }} />
+              <span className="absolute inset-0 grid place-items-center font-display text-4xl font-semibold tracking-tight text-white/70 transition-transform duration-500 group-hover:scale-105">
+                {p.glyph}
+              </span>
+            </>
+          )}
+          <span className="absolute left-3 top-3 rounded-md bg-black/60 px-2 py-0.5 text-[11px] font-medium text-white/85">{p.kicker}</span>
         </div>
         <div className="flex-1">
-          <h3 className="font-display text-xl font-semibold text-ink group-hover:text-teal">{p.title}</h3>
+          <h3 className="font-display text-xl font-semibold text-ink">{p.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-slate">{p.description}</p>
         </div>
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
-          <span className="mono inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-teal">
-            {p.cta} <ArrowIcon className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
+        <div className="flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+        <div className="flex flex-wrap gap-2">
+          <a href={p.href} target="_blank" rel="noreferrer" className="github-btn">
+            <GitHubIcon className="h-3.5 w-3.5" /> Code
+          </a>
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noreferrer" className="github-btn">
+              Live site <ArrowIcon className="h-3.5 w-3.5" />
+            </a>
+          )}
         </div>
-      </a>
+      </article>
     </Reveal>
   );
 }
@@ -642,8 +666,8 @@ function Projects() {
   const list = cat === "All" ? moreProjects : moreProjects.filter((p) => p.category === cat);
   return (
     <section id="projects" className="mx-auto max-w-6xl px-6" aria-label="Projects">
-      <SectionHead label="04 · projects" title="Things I've shipped" sub="Selected work across computer vision, full-stack apps, machine learning and data engineering. Everything is open source." />
-      <div className="grid gap-6 md:grid-cols-2">
+      <SectionHead label="Projects" title="Featured work" sub="Live products, AI apps, research and robotics. Each links to its repository; the archive below holds smaller projects." />
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {featuredProjects.map((p, i) => <FeaturedCard key={p.title} p={p} i={i} />)}
       </div>
 
@@ -690,7 +714,7 @@ function Credentials() {
       <Reveal className="panel spotlight grid items-center gap-8 rounded-[28px] p-8 md:grid-cols-[auto_1fr_auto] md:p-10">
         <img src="/credly-badge.png" alt="IBM Data Engineering Essentials digital badge" loading="lazy" className="h-24 w-auto rounded-2xl bg-white object-contain p-1" />
         <div>
-          <p className="section-label">05 · credentials</p>
+          <p className="section-label">Credentials</p>
           <h3 className="mt-3 font-display text-2xl font-semibold text-ink">IBM Data Engineering Professional Certificate</h3>
           <p className="mt-2 text-slate">Plus 16 more across Spark, Hadoop, data warehousing, NoSQL, Linux, BI dashboards and generative AI.</p>
         </div>
@@ -703,7 +727,7 @@ function Credentials() {
 function Gallery({ onOpen }) {
   return (
     <section className="mx-auto max-w-6xl px-6" aria-label="Life beyond code">
-      <SectionHead label="06 · beyond the code" title="A few places along the way" />
+      <SectionHead label="Beyond the code" title="A few places along the way" />
       <div className="grid auto-rows-[200px] grid-cols-2 gap-4 md:auto-rows-[220px] md:grid-cols-4">
         {gallery.map((g, i) => (
           <Reveal key={g.caption} delay={i * 80} className={g.className}>
@@ -724,13 +748,13 @@ function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl px-6" aria-label="Contact">
       <Reveal className="glow-border relative overflow-hidden rounded-[32px] px-8 py-16 text-center md:py-20">
-        <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-cyan-400/10 blur-3xl" />
-        <p className="section-label justify-center">07 · contact</p>
+        <div className="pointer-events-none absolute left-1/2 top-0 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-white/5 blur-3xl" />
+        <p className="section-label justify-center">Contact</p>
         <h2 className="section-title mx-auto mt-4 max-w-3xl">
-          Let&apos;s build something <span className="gradient-text">that ships.</span>
+          Let&apos;s build something that ships.
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-slate">
-          Open to full-time roles in data engineering, software engineering, ML and analytics. Flexible on location.
+          Open to software engineer, backend, data and AI/ML roles from January 2027. Open to relocation.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <a href={`mailto:${EMAIL}`} className="btn-primary"><MailIcon className="h-4 w-4" /> {EMAIL}</a>

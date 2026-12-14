@@ -16,7 +16,7 @@ export function StandalonePage({ activeLabel, eyebrow, title, description, empty
             <div className={heroAside ? "max-w-2xl" : "max-w-5xl"}>
               <p className="section-label">{eyebrow}</p>
               <h1 className="section-title mt-4">
-                <span className="gradient-text">{title}</span>
+                {title}
               </h1>
               <p className="section-sub">{description}</p>
               {heroContent}

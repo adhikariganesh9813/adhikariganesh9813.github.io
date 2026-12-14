@@ -15,7 +15,6 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(rootDir, 'index.html'),
-        myapps: resolve(rootDir, 'myapps.html'),
         blogs: resolve(rootDir, 'blogs.html'),
         certifications: resolve(rootDir, 'certifications.html'),
       },

@@ -184,10 +184,10 @@ export function Certifications() {
         featuredCertificate && (
           <div className="mt-8 space-y-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="meta-label lowercase text-teal/80">// featured certificate</p>
+              <p className="meta-label lowercase text-teal/80">Featured certificate</p>
               <span
                 className="meta-pill self-start lowercase"
-                style={{ background: "rgba(34,211,238,0.08)", color: "#67e8f9", border: "1px solid rgba(34,211,238,0.3)" }}
+                style={{ background: "transparent", color: "#c9cbd1", border: "1px solid rgba(255,255,255,0.16)" }}
               >
                 IBM professional certificate
               </span>
@@ -234,7 +234,7 @@ export function Certifications() {
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
               <h2 className="section-title">Certificate Gallery</h2>
               <p className="mono rounded-xl px-4 py-2 text-base font-semibold lowercase text-ink shadow-soft sm:text-lg"
-                style={{ border: "1px solid rgba(34,211,238,0.3)", background: "rgba(15,23,42,0.8)" }}
+                style={{ border: "1px solid rgba(255,255,255,0.14)", background: "#121418" }}
               >
                 {displayCertificateIndex + 1}/{galleryCertificates.length} Certificates
               </p>
@@ -267,7 +267,7 @@ export function Certifications() {
                         <div className="flex items-start justify-between gap-3">
                           <span
                             className="meta-pill lowercase"
-                            style={{ background: "rgba(34,211,238,0.08)", color: "#67e8f9", border: "1px solid rgba(34,211,238,0.3)" }}
+                            style={{ background: "transparent", color: "#c9cbd1", border: "1px solid rgba(255,255,255,0.16)" }}
                           >
                             certificate
                           </span>

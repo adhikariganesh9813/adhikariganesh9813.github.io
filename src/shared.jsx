@@ -49,16 +49,15 @@ export function SiteHeader({ activeLabel }) {
     <header
       className="sticky top-0 z-40 transition-colors duration-300"
       style={{
-        background: scrolled || menuOpen ? "rgba(5,7,13,0.78)" : "transparent",
+        background: scrolled || menuOpen ? "rgba(11,12,14,0.8)" : "transparent",
         backdropFilter: scrolled || menuOpen ? "blur(16px)" : "none",
         WebkitBackdropFilter: scrolled || menuOpen ? "blur(16px)" : "none",
-        borderBottom: `1px solid ${scrolled ? "rgba(148,163,184,0.12)" : "transparent"}`,
+        borderBottom: `1px solid ${scrolled ? "rgba(255,255,255,0.08)" : "transparent"}`,
       }}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="/" className="group flex items-center gap-3" aria-label="Ganesh Adhikari, home">
-          <span className="grid h-9 w-9 place-items-center rounded-xl font-display text-sm font-bold text-[#04111a]"
-            style={{ background: "linear-gradient(135deg,#67e8f9,#a78bfa)" }}>
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink font-display text-sm font-bold text-cloud">
             GA
           </span>
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
