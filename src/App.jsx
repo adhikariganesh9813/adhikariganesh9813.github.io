@@ -61,7 +61,7 @@ const experience = [
 ];
 
 const paper = {
-  title: "Where Time, Energy, and Accuracy Go When Intermediate Fusion Runs on the Vehicle",
+  title: "Profiling Cooperative Perception for Autonomous Vehicles",
   venue: "Under review · IEEE MOST 2027",
   summary: [
     "Cooperative perception lets connected vehicles share intermediate LiDAR features so each car can detect objects it cannot see itself. Most work reports the accuracy this adds and the bytes it sends. This study measures what fusion actually costs on the computer a vehicle carries, inside the 100 ms budget of a 10 Hz LiDAR.",
@@ -570,7 +570,7 @@ function Research() {
           </span>
         </div>
         <h3 className="mt-5 max-w-4xl font-display text-2xl font-semibold leading-snug text-ink md:text-3xl">
-          &ldquo;{paper.title}&rdquo;
+          {paper.title}
         </h3>
         <div className="mt-5 grid gap-4 text-base leading-relaxed text-slate md:grid-cols-2">
           {paper.summary.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
