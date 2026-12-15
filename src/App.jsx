@@ -775,11 +775,36 @@ function Contact() {
   );
 }
 
+function useHashScroll() {
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    let userScrolled = false;
+    const stop = () => { userScrolled = true; };
+    const go = () => {
+      if (!userScrolled) document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    const raf = requestAnimationFrame(go);
+    const timer = setTimeout(go, 700);
+    window.addEventListener("load", go, { once: true });
+    window.addEventListener("wheel", stop, { once: true, passive: true });
+    window.addEventListener("touchstart", stop, { once: true, passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      window.removeEventListener("load", go);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+    };
+  }, []);
+}
+
 export default function App() {
   const [photo, setPhoto] = useState(null);
   const closePhoto = useCallback(() => setPhoto(null), []);
   useSpotlight();
   useActiveSection();
+  useHashScroll();
 
   return (
     <div className="relative min-h-screen">
