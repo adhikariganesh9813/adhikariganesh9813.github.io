@@ -10,6 +10,7 @@ import turtlebotShot from "./assets/projects/turtlebot.jpg";
 import geotechbrainShot from "./assets/projects/geotechbrain.jpg";
 import coopChart from "./assets/projects/coop-perception.jpg";
 import ppoCurve from "./assets/projects/policy-gradient.jpg";
+import focusModeShot from "./assets/projects/focus-mode.jpg";
 import { ArrowIcon, BackToTop, GitHubIcon, LinkedInIcon, MailIcon, Reveal, SiteFooter, SiteHeader } from "./shared.jsx";
 import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, navItems, prefersReducedMotion, useSpotlight } from "./site.js";
 
@@ -147,7 +148,8 @@ const featuredProjects = [
     description: "Cross-platform deep-work timer with water-break and voice reminders, session analytics and weekly, monthly and yearly focus charts, shipped with CI and tests.",
     tags: ["Electron", "JavaScript", "CI"],
     href: "https://github.com/adhikariganesh9813/focus-mode-desktop-app",
-    glyph: "25:00",
+    image: focusModeShot,
+    imageAlt: "Focus Mode app: focus timer, session length presets, water-break toggle and daily stats",
   },
 ];
 
