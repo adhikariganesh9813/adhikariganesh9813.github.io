@@ -15,7 +15,7 @@ import { EMAIL, GITHUB_PROFILE, LINKEDIN_PROFILE, navItems, prefersReducedMotion
 
 /* ───────────────────────── Content ───────────────────────── */
 
-const roles = ["Software Engineer", "Backend & Data Engineer", "AI/ML Engineer"];
+const roles = ["AI Software Engineer", "Data Engineer"];
 
 const stats = [
   { value: 2, suffix: " yrs", label: "production ERP & data systems" },
