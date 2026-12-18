@@ -5,7 +5,7 @@ import japanPhoto from "./assets/cover-optimized.jpg";
 import sfPhoto from "./assets/slide1.jpg";
 import fujiPhoto from "./assets/slide2.jpg";
 import groupPhoto from "./assets/slide3.JPG";
-import afnocvShot from "./assets/projects/afnocv.jpg";
+import resumerocksShot from "./assets/projects/resumerocks.jpg";
 import turtlebotShot from "./assets/projects/turtlebot.jpg";
 import geotechbrainShot from "./assets/projects/geotechbrain.jpg";
 import coopChart from "./assets/projects/coop-perception.jpg";
@@ -107,13 +107,14 @@ const featuredProjects = [
     imageAlt: "GeoTechBrain full-length timed practice exam on a laptop",
   },
   {
-    title: "AFNOCV · AI Resume Builder",
+    title: "ResumeRocks · AI Resume Builder",
     kicker: "LLM app",
     description: "Tailors a saved profile into an ATS-friendly resume and cover letter for any job description, with guardrails that stop the model inventing facts, and PDF/DOCX export.",
     tags: ["Node.js", "MySQL", "DeepSeek", "JSON mode"],
-    href: "https://github.com/adhikariganesh9813/afnocv-ai-resume-builder",
+    href: "https://github.com/adhikariganesh9813/resumerocks-ai-resume-builder",
     live: "https://mediumblue-caterpillar-247731.hostingersite.com/",
-    image: afnocvShot,
+    image: resumerocksShot,
+    imageAlt: "ResumeRocks sign-in page with Continue with LinkedIn",
   },
   {
     title: "Cooperative Perception on Edge Hardware",
@@ -483,7 +484,7 @@ function About() {
           </p>
           <p>
             At Texas Tech I&apos;m applying AI/ML: NLP research with BERT, reinforcement learning in PyTorch, and profiling cooperative perception
-            for autonomous vehicles on edge hardware. I also build and ship full-stack products on my own, like GeoTechBrain and AFNOCV.
+            for autonomous vehicles on edge hardware. I also build and ship full-stack products on my own, like GeoTechBrain and ResumeRocks.
           </p>
           <p>
             I speak English, Japanese (JLPT N2), Hindi and Nepali. I&apos;m looking for a software, backend, data or AI/ML role from January 2027, and I&apos;m open to relocation.
